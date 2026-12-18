@@ -1,0 +1,215 @@
+<!DOCTYPE HTML>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>LaVuelta2026:Ayuda</title>
+
+    <meta name="author" content="Marcos García" />
+    <meta name="description" content="Documento ayuda.html del proyecto LaVuelta2026" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" type="text/css" href="estilo/estilo.css" />
+    <link rel="stylesheet" type="text/css" href="estilo/layout.css" />
+
+    <link rel="icon" href="multimedia/favicon.ico" />
+    <script src="js/menu.js" defer></script>
+    <script src="js/buscador.js" defer></script>
+</head>
+
+<body>
+    <header>
+
+        <a href="index.html" title="Página de inicio">
+            <h1>
+                LaVuelta2026
+            </h1>
+        </a>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+        <nav>
+            <a href="index.html" title="Página de inicio">
+                Inicio
+            </a>
+            <a href="ciclista.html" title="Página de ciclista">
+                Ciclista
+            </a>
+            <a href="equipo.html" title="Página de equipo">
+                Equipo
+            </a>
+            <a href="etapa.html" title="Página de etapa">
+                Etapa
+            </a>
+            <a href="meteorologia.html" title="Página de meteorologia">
+                Meteorologia
+            </a>
+            <a href="clasificaciones.php" title="Página de clasificaciones">
+                Clasificaciones
+            </a>
+            <a href="juegos.html" title="Página de juegos">
+                Juegos
+            </a>
+            <a href="ayuda.html" title="Página de ayuda" aria-current="page">
+                Ayuda
+            </a>
+        </nav>
+    </header>
+
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" /></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+        </search>
+        <a href="php/admin.php" title="Acceso a la zona de administración">
+            <img src="multimedia/admin.png" alt="icono admin" width="16" height="16" />
+            Admin
+        </a>
+    </div>
+
+
+    <nav aria-label="migas">
+        <ol>
+            <li>
+                <a href="index.html" title="Página de inicio">
+                    Inicio
+                </a>
+            </li>
+            <li>>></li>
+            <li aria-current="page">Ayuda</li>
+        </ol>
+    </nav>
+
+    <main>
+        <h2>
+            Página de ayuda
+        </h2>
+        <section>
+            <h3>
+                Inicio
+            </h3>
+            <p>
+                Página principal de LaVuelta2026. Muestra un carrusel con fotografías de La Vuelta obtenidas del
+                servicio web Flickr, que cambia de imagen cada 3 segundos, y debajo una sección de noticias sobre La
+                Vuelta y el equipo Team Jayco AlUla obtenidas del servicio web TheNewsApi, con el titular, la
+                entradilla y el enlace a la fuente de cada noticia.
+            </p>
+        </section>
+        <section>
+            <h3>
+                Ciclista
+            </h3>
+            <p>
+                Ficha del ciclista Asbjørn Hellemose (Team Jayco AlUla): sus datos personales con una fotografía que
+                se adapta al tamaño de la pantalla, los equipos en los que ha competido, una tabla con sus
+                resultados de la temporada 2025 y una sección multimedia con el vídeo de presentación del equipo en
+                La Vuelta 2026 y un audio sobre su historia.
+            </p>
+        </section>
+        <section>
+            <h3>
+                Equipo
+            </h3>
+            <p>
+                Información del equipo Team Jayco AlUla: código UCI, país, director, categoría y enlace a su ficha
+                oficial. Debajo aparece la alineación de corredores, que se lee del fichero lavuelta.json y muestra
+                a cada corredor ordenado por dorsal, con su fecha de nacimiento y su nacionalidad.
+            </p>
+        </section>
+        <section>
+            <h3>
+                Etapa
+            </h3>
+            <p>
+                Información de la etapa 18, contrarreloj individual de El Puerto de Santa María a Jerez de la
+                Frontera. Pulsa en el selector de archivo y elige el archivo etapaEsquema.xml de la etapa: se
+                mostrarán sus datos generales y referencias, las clasificaciones de la etapa, la general y la de
+                equipos, las fotografías, el vídeo y el audio, el gráfico de altimetría y un mapa dinámico con el
+                recorrido de la etapa y un marcador en la salida, leído del archivo KML.
+            </p>
+        </section>
+        <section>
+            <h3>
+                Meteorología
+            </h3>
+            <p>
+                Muestra la información de El Puerto de Santa María, ciudad de salida de la etapa 18, y el tiempo
+                meteorológico actual obtenido del servicio web OpenWeatherMap: icono del tiempo, temperatura,
+                sensación térmica, humedad, presión atmosférica, velocidad y dirección del viento y horas de salida
+                y puesta del sol.
+            </p>
+        </section>
+        <section>
+            <h3>
+                Clasificaciones
+            </h3>
+            <p>
+                Muestra, a partir de la base de datos del proyecto, la clasificación de la etapa 18, la
+                clasificación general individual y la clasificación general por equipos de La Vuelta 2026 tras la
+                disputa de esa etapa. Los datos se cargan previamente desde la zona de administración.
+            </p>
+        </section>
+        <section>
+            <h3>
+                Juegos
+            </h3>
+            <p>
+                Juego de preguntas sobre la etapa 18. Responde a las preguntas del formulario sobre el número, la
+                fecha, la salida, la llegada, el tipo, los hitos, la longitud y el desnivel de la etapa, valora su
+                dureza y descríbela. Al pulsar el botón de envío se calculan los puntos obtenidos y se muestra la
+                calificación debajo del formulario.
+            </p>
+        </section>
+        <section>
+            <h3>
+                Admin
+            </h3>
+            <p>
+                Zona privada de administración, a la que se accede con el enlace Admin situado junto al buscador.
+                Tras iniciar sesión con usuario y contraseña permite crear, borrar y reinicializar la base de datos,
+                cargar las etapas, los equipos, los corredores y los abandonos, y obtener las clasificaciones de las
+                etapas hasta la etapa indicada.
+            </p>
+        </section>
+        <section>
+            <h3>
+                Ayuda
+            </h3>
+            <p>
+                Esta página explica el contenido y el funcionamiento de cada una de las opciones del menú de
+                navegación y de las herramientas del proyecto LaVuelta2026.
+            </p>
+        </section>
+        <section>
+            <h3>
+                Servicios externos
+            </h3>
+            <p>
+                El mapa dinámico de la página de etapa lo genera la biblioteca externa Leaflet. El marcado HTML que
+                crea esta biblioteca puede producir errores o advertencias en el validador del W3C y avisos de
+                accesibilidad que no se pueden corregir desde el proyecto al tratarse de un servicio externo.
+            </p>
+        </section>
+        <section>
+            <h3>
+                Buscador y menú
+            </h3>
+            <p>
+                En todas las páginas hay un buscador debajo de la cabecera: escribe un texto y pulsa la lupa o la
+                tecla intro para resaltar todas sus apariciones, sin distinguir mayúsculas de minúsculas. Cada nueva
+                búsqueda borra el resaltado de la anterior. En tabletas y móviles el menú de navegación se muestra y
+                se oculta con el botón de la cabecera.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Marcos García Cabrero</p>
+        <address>
+            <a href="mailto:UO308507@uniovi.es">UO308507@uniovi.es</a>
+        </address>
+    </footer>
+</body>
+
+</html>

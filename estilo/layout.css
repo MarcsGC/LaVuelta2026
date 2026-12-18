@@ -1,0 +1,254 @@
+/* ***************************************/
+/*           LaVuelta2026                */
+/*          Estilos layout               */
+/* ***************************************/
+/*    DATOS ESTUDIANTE                   */
+/* --------------------------------------*/
+/*  Nombre y Apellidos: Marcos García Cabrero */
+/*  Correo electrónico (uniovi): UO308507@uniovi.es */
+/*  Grupo de laboratorio: L32            */
+/* ***************************************/
+
+
+/* ===== Posicionamiento general del proyecto (Grid Layout con áreas) ===== */
+
+/* Especificidad: 0,0,1 */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-areas:
+        "cabecera"
+        "herramientas"
+        "migas"
+        "contenido"
+        "pie";
+    grid-template-rows: auto auto auto 1fr auto;
+}
+
+/* Cabecera: título a un lado y menú al otro (Flexbox) */
+/* Especificidad: 0,0,1 */
+header {
+    grid-area: cabecera;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Herramientas: Buscador + Admin */
+/* Especificidad: 0,0,2 */
+div:has(search) {
+    grid-area: herramientas;
+    justify-self: end;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1em;
+    margin: 0.5em;
+}
+
+/* Especificidad: 0,0,1 */
+search {
+    padding: 0.3em;
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-principal);
+}
+
+/* Especificidad: 0,0,3 */
+search label img {
+    height: 1.5em;
+    vertical-align: middle;
+}
+
+/* Migas de navegación: el nav que sigue al bloque de herramientas */
+/* Especificidad: 0,0,3 */
+div:has(search) + nav {
+    grid-area: migas;
+}
+
+/* Especificidad: 0,0,1 */
+main {
+    grid-area: contenido;
+}
+
+/* Pie: información en columna y centrada (Flexbox) */
+/* Especificidad: 0,0,1 */
+footer {
+    grid-area: pie;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Especificidad: 0,0,2 */
+header > button {
+    display: none;
+}
+
+
+/* ===== ciclista.html: Datos personales (Flexbox) ===== */
+
+/* Única sección del proyecto que contiene un elemento picture */
+/* Especificidad: 0,0,2 */
+section:has(picture) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1em;
+}
+
+/* Especificidad: 0,0,3 */
+section:has(picture) > h3 {
+    flex-basis: 100%;
+}
+
+/* Especificidad: 0,0,3 */
+section:has(picture) > picture {
+    order: 1;
+}
+
+/* Especificidad: 0,0,3 */
+section:has(picture) > ul {
+    order: 2;
+    list-style: none;
+}
+
+
+/* ===== ciclista.html y etapa.html: Multimedia en columna (Flexbox) ===== */
+
+/* Especificidad: 0,0,2 */
+section:has(video) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Especificidad: 0,0,2, 0,0,2, 0,0,2 */
+section > img,
+section > video,
+section > audio {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ===== equipo.html: Alineación de corredores (Grid Layout) ===== */
+
+/* Especificidad: 1,0,2 */
+#alineacion:has(article + article) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: 1em;
+}
+
+/* Especificidad: 1,0,1 */
+#alineacion > h3 {
+    grid-column: 1 / -1;
+}
+
+
+/* ===== index.html: Carrusel de imágenes ===== */
+
+/* Especificidad: 0,0,3 */
+article h2 + img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+
+/* ===== etapa.html: Mapa dinámico (div de Leaflet dentro de su sección) ===== */
+
+/* Especificidad: 0,0,3 */
+main > section > div {
+    height: 30em;
+    width: 80%;
+    margin: 1em auto;
+}
+
+
+/* ===== Tabletas ===== */
+@media screen and (max-width: 1024px) {
+    /* Especificidad: 0,0,3 */
+    article h2 + img {
+        width: 100%;
+    }
+
+    /* Especificidad: 0,0,3 */
+    main > section > div {
+        width: 100%; /*ADVERTENCIA: redefinición de la propiedad con valor original 80%*/
+        height: 25em; /*ADVERTENCIA: redefinición de la propiedad con valor original 30em*/
+    }
+
+    /* Especificidad: 1,0,2 */
+    #alineacion:has(article + article) {
+        grid-template-columns: repeat(2, 1fr); /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr)*/
+    }
+
+    /* Especificidad: 0,0,1, 0,0,2 */
+    header,
+    div:has(search) {
+        flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original row*/
+    }
+
+    /* Especificidad: 0,0,2 */
+    header > button {
+        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none*/
+        margin-bottom: 0.5em;
+    }
+
+    /* Especificidad: 0,0,2 */
+    header nav {
+        display: none;
+        justify-content: space-around;
+        width: 100%;
+    }
+
+    /* Especificidad: 0,1,1 */
+    nav.abierto {
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+    }
+
+    /* Las migas no se muestran en tabletas ni en móviles */
+    /* Especificidad: 0,0,3 */
+    div:has(search) + nav {
+        display: none;
+    }
+}
+
+
+/* ===== Móviles: solo lo que cambia respecto a tabletas ===== */
+@media screen and (max-width: 768px) {
+    /* Especificidad: 1,0,2 */
+    #alineacion:has(article + article) {
+        grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr)*/
+    }
+
+    /* Especificidad: 0,0,2 */
+    header > button {
+        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none*/
+        margin-bottom: 0.5em;
+    }
+
+    /* Especificidad: 0,0,2 */
+    header nav {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Especificidad: 0,1,1 */
+    nav.abierto {
+        display: flex;
+        flex-direction: column;
+        gap: 1em;
+    }
+}

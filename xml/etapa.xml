@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE etapa SYSTEM "etapa.dtd">
+<etapa tipo="contrarreloj_individual">
+    <nombre>El Puerto de Santa María a Jerez de la Frontera</nombre>
+    <numero>18</numero>
+    <fecha>2026-09-10</fecha>
+    <longitudEtapa unidades="km">32.1</longitudEtapa>
+    <tiempo>00:35:22</tiempo>
+    <velocidad unidades="km/h">54.46</velocidad>
+    <desnivel unidades="m">217</desnivel>
+    <ciudadCom>El Puerto de Santa María</ciudadCom>
+    <ciudadFin>Jerez de la Frontera</ciudadFin>
+
+    <referencias>
+        <referencia>https://es.wikipedia.org/wiki/El_Puerto_de_Santa_Mar%C3%ADa</referencia>
+        <referencia>https://es.wikipedia.org/wiki/Jerez_de_la_Frontera</referencia>
+        <referencia>https://www.lavuelta.es/es/etapa-18</referencia>
+        <referencia>https://www.lavuelta.es/es/clasificaciones/etapa-18</referencia>
+    </referencias>
+
+    <fotografias>
+        <fotografia>../multimedia/duranteEtapa.jpg</fotografia>
+        <fotografia>../multimedia/grupoSalida.jpg</fotografia>
+        <fotografia>../multimedia/subida.jpg</fotografia>
+    </fotografias>
+
+    <videos>
+        <video>../multimedia/IntroduccionEtapa17.mp4</video>
+    </videos>
+
+    <sonidos>
+        <sonido>../multimedia/AudioEtapa.mp3</sonido>
+    </sonidos>
+
+    <salida>
+        <longitud unidades="grados decimales">-6.2297</longitud>
+        <latitud unidades="grados decimales">36.5967</latitud>
+        <altitud unidades="m">10</altitud>
+    </salida>
+
+    <meta>
+        <longitud unidades="grados decimales">-6.1305</longitud>
+        <latitud unidades="grados decimales">36.6905</latitud>
+        <altitud unidades="m">55</altitud>
+    </meta>
+
+    <!-- Contrarreloj individual: sin puertos puntuables ni sprints -->
+    <hitos />
+
+    <puntosAnonimos>
+        <puntoAnonimo>
+            <longitud unidades="grados decimales">-6.2235</longitud>
+            <latitud unidades="grados decimales">36.6008</latitud>
+            <altitud unidades="m">9</altitud>
+            <distancia unidades="km">1.2</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Rotonda dirección Jerez">
+            <longitud unidades="grados decimales">-6.2160</longitud>
+            <latitud unidades="grados decimales">36.6060</latitud>
+            <altitud unidades="m">8</altitud>
+            <distancia unidades="km">2.5</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados decimales">-6.2030</longitud>
+            <latitud unidades="grados decimales">36.6150</latitud>
+            <altitud unidades="m">12</altitud>
+            <distancia unidades="km">4.3</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Rotonda dirección El Portal">
+            <longitud unidades="grados decimales">-6.1905</longitud>
+            <latitud unidades="grados decimales">36.6245</latitud>
+            <altitud unidades="m">15</altitud>
+            <distancia unidades="km">6.2</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados decimales">-6.1830</longitud>
+            <latitud unidades="grados decimales">36.6340</latitud>
+            <altitud unidades="m">12</altitud>
+            <distancia unidades="km">8.1</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados decimales">-6.1770</longitud>
+            <latitud unidades="grados decimales">36.6440</latitud>
+            <altitud unidades="m">9</altitud>
+            <distancia unidades="km">10.0</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Primer punto intermedio">
+            <longitud unidades="grados decimales">-6.1730</longitud>
+            <latitud unidades="grados decimales">36.6525</latitud>
+            <altitud unidades="m">7</altitud>
+            <distancia unidades="km">11.7</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="El Portal">
+            <longitud unidades="grados decimales">-6.1705</longitud>
+            <latitud unidades="grados decimales">36.6585</latitud>
+            <altitud unidades="m">5</altitud>
+            <distancia unidades="km">12.8</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados decimales">-6.1600</longitud>
+            <latitud unidades="grados decimales">36.6540</latitud>
+            <altitud unidades="m">8</altitud>
+            <distancia unidades="km">13.8</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Desvío dirección Jerez">
+            <longitud unidades="grados decimales">-6.1500</longitud>
+            <latitud unidades="grados decimales">36.6495</latitud>
+            <altitud unidades="m">12</altitud>
+            <distancia unidades="km">14.8</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados decimales">-6.1330</longitud>
+            <latitud unidades="grados decimales">36.6510</latitud>
+            <altitud unidades="m">18</altitud>
+            <distancia unidades="km">16.3</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados decimales">-6.1160</longitud>
+            <latitud unidades="grados decimales">36.6540</latitud>
+            <altitud unidades="m">25</altitud>
+            <distancia unidades="km">17.8</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Rotonda dirección Lomopardo">
+            <longitud unidades="grados decimales">-6.0990</longitud>
+            <latitud unidades="grados decimales">36.6575</latitud>
+            <altitud unidades="m">32</altitud>
+            <distancia unidades="km">19.3</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Lomopardo">
+            <longitud unidades="grados decimales">-6.0940</longitud>
+            <latitud unidades="grados decimales">36.6590</latitud>
+            <altitud unidades="m">34</altitud>
+            <distancia unidades="km">19.8</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados decimales">-6.0830</longitud>
+            <latitud unidades="grados decimales">36.6640</latitud>
+            <altitud unidades="m">38</altitud>
+            <distancia unidades="km">21.0</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Segundo punto intermedio">
+            <longitud unidades="grados decimales">-6.0740</longitud>
+            <latitud unidades="grados decimales">36.6690</latitud>
+            <altitud unidades="m">42</altitud>
+            <distancia unidades="km">22.1</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Estella del Marqués">
+            <longitud unidades="grados decimales">-6.0630</longitud>
+            <latitud unidades="grados decimales">36.6765</latitud>
+            <altitud unidades="m">48</altitud>
+            <distancia unidades="km">23.7</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Desvío dirección Jerez">
+            <longitud unidades="grados decimales">-6.0680</longitud>
+            <latitud unidades="grados decimales">36.6830</latitud>
+            <altitud unidades="m">52</altitud>
+            <distancia unidades="km">24.6</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Rotonda dirección Guadalcín">
+            <longitud unidades="grados decimales">-6.0710</longitud>
+            <latitud unidades="grados decimales">36.6850</latitud>
+            <altitud unidades="m">53</altitud>
+            <distancia unidades="km">24.9</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo>
+            <longitud unidades="grados decimales">-6.0790</longitud>
+            <latitud unidades="grados decimales">36.6935</latitud>
+            <altitud unidades="m">62</altitud>
+            <distancia unidades="km">26.0</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Rotonda dirección Jerez">
+            <longitud unidades="grados decimales">-6.0870</longitud>
+            <latitud unidades="grados decimales">36.7005</latitud>
+            <altitud unidades="m">66</altitud>
+            <distancia unidades="km">26.9</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Avenida de La Granja">
+            <longitud unidades="grados decimales">-6.0960</longitud>
+            <latitud unidades="grados decimales">36.7020</latitud>
+            <altitud unidades="m">63</altitud>
+            <distancia unidades="km">27.7</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Avenida José Manuel Caballero Bonald">
+            <longitud unidades="grados decimales">-6.1060</longitud>
+            <latitud unidades="grados decimales">36.7000</latitud>
+            <altitud unidades="m">60</altitud>
+            <distancia unidades="km">28.6</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Avenida de la Pepa">
+            <longitud unidades="grados decimales">-6.1125</longitud>
+            <latitud unidades="grados decimales">36.6985</latitud>
+            <altitud unidades="m">58</altitud>
+            <distancia unidades="km">29.2</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Avenida de Andalucía">
+            <longitud unidades="grados decimales">-6.1200</longitud>
+            <latitud unidades="grados decimales">36.6960</latitud>
+            <altitud unidades="m">57</altitud>
+            <distancia unidades="km">29.9</distancia>
+        </puntoAnonimo>
+        <puntoAnonimo nombre="Avenida Alcalde Álvaro Domecq">
+            <longitud unidades="grados decimales">-6.1290</longitud>
+            <latitud unidades="grados decimales">36.6955</latitud>
+            <altitud unidades="m">56</altitud>
+            <distancia unidades="km">30.8</distancia>
+        </puntoAnonimo>
+    </puntosAnonimos>
+
+    <clasificadosEtapa>
+        <corredor nombre="Stefan Küng" posicion="1" />
+        <corredor nombre="Callum Thornley" posicion="2" diferencia="00:00:03" />
+        <corredor nombre="João Almeida" posicion="3" diferencia="00:00:09" />
+    </clasificadosEtapa>
+
+    <clasificadosGeneral>
+        <corredor nombre="Enric Mas" posicion="1" />
+        <corredor nombre="Primož Roglič" posicion="2" diferencia="00:01:37" />
+        <corredor nombre="Felix Gall" posicion="3" diferencia="00:03:01" />
+    </clasificadosGeneral>
+
+    <tresPrimerosEquipos>
+        <equipo nombre="Decathlon CMA CGM Team" posicion="1" />
+        <equipo nombre="XDS Astana Team" posicion="2" diferencia="00:56:34" />
+        <equipo nombre="EF Education - EasyPost" posicion="3" diferencia="01:13:46" />
+    </tresPrimerosEquipos>
+
+</etapa>

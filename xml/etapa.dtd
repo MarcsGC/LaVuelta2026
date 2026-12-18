@@ -1,0 +1,78 @@
+<!-- DTD de la etapa 18 de La Vuelta 2026 (El Puerto de Santa María a Jerez de la Frontera) -->
+
+<!ELEMENT etapa (nombre, numero, fecha, longitudEtapa, tiempo, velocidad, desnivel,
+    ciudadCom, ciudadFin, referencias, fotografias, videos, sonidos, salida, meta,
+    hitos, puntosAnonimos, clasificadosEtapa, clasificadosGeneral, tresPrimerosEquipos)>
+<!ATTLIST etapa
+    tipo (llana | media_montana | montana | contrarreloj_individual | contrarreloj_por_equipos) #REQUIRED>
+
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT numero (#PCDATA)>
+<!ELEMENT fecha (#PCDATA)>
+<!ELEMENT tiempo (#PCDATA)>
+<!ELEMENT ciudadCom (#PCDATA)>
+<!ELEMENT ciudadFin (#PCDATA)>
+
+<!-- Magnitudes con las unidades expresadas como atributo -->
+<!ELEMENT longitudEtapa (#PCDATA)>
+<!ATTLIST longitudEtapa unidades CDATA #FIXED "km">
+<!ELEMENT velocidad (#PCDATA)>
+<!ATTLIST velocidad unidades CDATA #FIXED "km/h">
+<!ELEMENT desnivel (#PCDATA)>
+<!ATTLIST desnivel unidades CDATA #FIXED "m">
+
+<!-- Mínimo 3 referencias -->
+<!ELEMENT referencias (referencia, referencia, referencia+)>
+<!ELEMENT referencia (#PCDATA)>
+
+<!-- Modelos deterministas: fotografías 1..5, vídeos 1..3, sonidos 1..3 -->
+<!ELEMENT fotografias (fotografia, (fotografia, (fotografia, (fotografia, fotografia?)?)?)?)>
+<!ELEMENT fotografia (#PCDATA)>
+<!ELEMENT videos (video, (video, video?)?)>
+<!ELEMENT video (#PCDATA)>
+<!ELEMENT sonidos (sonido, (sonido, sonido?)?)>
+<!ELEMENT sonido (#PCDATA)>
+
+<!-- Coordenadas geográficas -->
+<!ELEMENT longitud (#PCDATA)>
+<!ATTLIST longitud unidades CDATA #FIXED "grados decimales">
+<!ELEMENT latitud (#PCDATA)>
+<!ATTLIST latitud unidades CDATA #FIXED "grados decimales">
+<!ELEMENT altitud (#PCDATA)>
+<!ATTLIST altitud unidades CDATA #FIXED "m">
+<!ELEMENT distancia (#PCDATA)>
+<!ATTLIST distancia unidades CDATA #FIXED "km">
+
+<!ELEMENT salida (longitud, latitud, altitud)>
+<!ELEMENT meta (longitud, latitud, altitud)>
+
+<!-- Hitos: puertos puntuables y sprints (pueden no existir, p. ej. en una contrarreloj) -->
+<!ELEMENT hitos (puertoMontana*, sprintIntermedio*, sprintBonificado*)>
+<!ELEMENT puertoMontana (longitud, latitud, altitud, distancia)>
+<!ATTLIST puertoMontana
+    nombre CDATA #IMPLIED
+    categoria (primera | segunda | tercera | especial | bonificado) #REQUIRED>
+<!ELEMENT sprintIntermedio (longitud, latitud, altitud, distancia)>
+<!ATTLIST sprintIntermedio nombre CDATA #IMPLIED>
+<!ELEMENT sprintBonificado (longitud, latitud, altitud, distancia)>
+<!ATTLIST sprintBonificado nombre CDATA #IMPLIED>
+
+<!-- Puntos anónimos: pueden tener nombre o no -->
+<!ELEMENT puntosAnonimos (puntoAnonimo*)>
+<!ELEMENT puntoAnonimo (longitud, latitud, altitud, distancia)>
+<!ATTLIST puntoAnonimo nombre CDATA #IMPLIED>
+
+<!-- Clasificaciones: el primero no lleva diferencia -->
+<!ELEMENT clasificadosEtapa (corredor, corredor, corredor)>
+<!ELEMENT clasificadosGeneral (corredor, corredor, corredor)>
+<!ELEMENT tresPrimerosEquipos (equipo, equipo, equipo)>
+<!ELEMENT corredor EMPTY>
+<!ATTLIST corredor
+    nombre CDATA #REQUIRED
+    posicion (1 | 2 | 3) #REQUIRED
+    diferencia CDATA #IMPLIED>
+<!ELEMENT equipo EMPTY>
+<!ATTLIST equipo
+    nombre CDATA #REQUIRED
+    posicion (1 | 2 | 3) #REQUIRED
+    diferencia CDATA #IMPLIED>

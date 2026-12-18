@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://www.uniovi.es"
+    xmlns="http://www.uniovi.es"
+    elementFormDefault="qualified">
+
+    <!-- ===================== Tipos simples ===================== -->
+
+    <!-- Altitudes posibles en España (desde el nivel del mar hasta el Teide) -->
+    <xs:simpleType name="tipoAltitud">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="-50" />
+            <xs:maxInclusive value="3800" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Distancia desde la salida: ninguna etapa supera los 300 km -->
+    <xs:simpleType name="tipoKm">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0" />
+            <xs:maxInclusive value="300" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoPosicion">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:minInclusive value="1" />
+            <xs:maxInclusive value="3" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="tipoNombre">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1" />
+            <xs:maxLength value="100" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ===================== Magnitudes con unidades ===================== -->
+
+    <xs:complexType name="tipoLongitudEtapa">
+        <xs:simpleContent>
+            <xs:extension base="tipoKm">
+                <xs:attribute name="unidades" type="xs:string" fixed="km" use="required" />
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:simpleType name="tipoVelocidadValor">
+        <xs:restriction base="xs:decimal">
+            <xs:minExclusive value="0" />
+            <xs:maxInclusive value="80" />
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="tipoVelocidad">
+        <xs:simpleContent>
+            <xs:extension base="tipoVelocidadValor">
+                <xs:attribute name="unidades" type="xs:string" fixed="km/h" use="required" />
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:simpleType name="tipoDesnivelValor">
+        <xs:restriction base="xs:nonNegativeInteger">
+            <xs:maxInclusive value="6000" />
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="tipoDesnivel">
+        <xs:simpleContent>
+            <xs:extension base="tipoDesnivelValor">
+                <xs:attribute name="unidades" type="xs:string" fixed="m" use="required" />
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="tipoGrados">
+        <xs:simpleContent>
+            <xs:extension base="xs:decimal">
+                <xs:attribute name="unidades" type="xs:string" fixed="grados decimales" use="required" />
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    <xs:complexType name="tipoLongitud">
+        <xs:simpleContent>
+            <xs:restriction base="tipoGrados">
+                <xs:minInclusive value="-180" />
+                <xs:maxInclusive value="180" />
+            </xs:restriction>
+        </xs:simpleContent>
+    </xs:complexType>
+    <xs:complexType name="tipoLatitud">
+        <xs:simpleContent>
+            <xs:restriction base="tipoGrados">
+                <xs:minInclusive value="-90" />
+                <xs:maxInclusive value="90" />
+            </xs:restriction>
+        </xs:simpleContent>
+    </xs:complexType>
+    <xs:complexType name="tipoAltitudM">
+        <xs:simpleContent>
+            <xs:extension base="tipoAltitud">
+                <xs:attribute name="unidades" type="xs:string" fixed="m" use="required" />
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+    <xs:complexType name="tipoDistancia">
+        <xs:simpleContent>
+            <xs:extension base="tipoKm">
+                <xs:attribute name="unidades" type="xs:string" fixed="km" use="required" />
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <!-- ===================== Tipos complejos ===================== -->
+
+    <xs:complexType name="tipoCoordenadas">
+        <xs:sequence>
+            <xs:element name="longitud" type="tipoLongitud" />
+            <xs:element name="latitud" type="tipoLatitud" />
+            <xs:element name="altitud" type="tipoAltitudM" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="tipoPunto">
+        <xs:sequence>
+            <xs:element name="longitud" type="tipoLongitud" />
+            <xs:element name="latitud" type="tipoLatitud" />
+            <xs:element name="altitud" type="tipoAltitudM" />
+            <xs:element name="distancia" type="tipoDistancia" />
+        </xs:sequence>
+        <xs:attribute name="nombre" type="tipoNombre" use="optional" />
+    </xs:complexType>
+
+    <xs:complexType name="tipoPuerto">
+        <xs:complexContent>
+            <xs:extension base="tipoPunto">
+                <xs:attribute name="categoria" use="required">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:string">
+                            <xs:enumeration value="primera" />
+                            <xs:enumeration value="segunda" />
+                            <xs:enumeration value="tercera" />
+                            <xs:enumeration value="especial" />
+                            <xs:enumeration value="bonificado" />
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:attribute>
+            </xs:extension>
+        </xs:complexContent>
+    </xs:complexType>
+
+    <xs:complexType name="tipoClasificado">
+        <xs:attribute name="nombre" type="tipoNombre" use="required" />
+        <xs:attribute name="posicion" type="tipoPosicion" use="required" />
+        <xs:attribute name="diferencia" use="optional">
+            <xs:simpleType>
+                <xs:restriction base="xs:duration">
+                    <xs:minInclusive value="PT0S" />
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+    </xs:complexType>
+
+    <xs:complexType name="tipoTresCorredores">
+        <xs:sequence>
+            <xs:element name="corredor" type="tipoClasificado" minOccurs="3" maxOccurs="3" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ===================== Elemento raíz ===================== -->
+
+    <xs:element name="etapa">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="nombre" type="tipoNombre" />
+                <xs:element name="numero">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:positiveInteger">
+                            <xs:minInclusive value="1" />
+                            <xs:maxInclusive value="21" />
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <!-- La Vuelta 2026 se disputa entre el 22/08 y el 13/09 -->
+                <xs:element name="fecha">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:date">
+                            <xs:minInclusive value="2026-08-22" />
+                            <xs:maxInclusive value="2026-09-13" />
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="longitudEtapa" type="tipoLongitudEtapa" />
+                <xs:element name="tiempo">
+                    <xs:simpleType>
+                        <xs:restriction base="xs:duration">
+                            <xs:minExclusive value="PT0S" />
+                            <xs:maxInclusive value="PT8H" />
+                        </xs:restriction>
+                    </xs:simpleType>
+                </xs:element>
+                <xs:element name="velocidad" type="tipoVelocidad" />
+                <xs:element name="desnivel" type="tipoDesnivel" />
+                <xs:element name="ciudadCom" type="tipoNombre" />
+                <xs:element name="ciudadFin" type="tipoNombre" />
+
+                <xs:element name="referencias">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="referencia" type="xs:anyURI" minOccurs="3" maxOccurs="unbounded" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="fotografias">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="fotografia" type="xs:anyURI" minOccurs="1" maxOccurs="5" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="videos">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="video" type="xs:anyURI" minOccurs="1" maxOccurs="3" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="sonidos">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="sonido" type="xs:anyURI" minOccurs="1" maxOccurs="3" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="salida" type="tipoCoordenadas" />
+                <xs:element name="meta" type="tipoCoordenadas" />
+
+                <xs:element name="hitos">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="puertoMontana" type="tipoPuerto" minOccurs="0" maxOccurs="unbounded" />
+                            <xs:element name="sprintIntermedio" type="tipoPunto" minOccurs="0" maxOccurs="unbounded" />
+                            <xs:element name="sprintBonificado" type="tipoPunto" minOccurs="0" maxOccurs="unbounded" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <!-- Se limitan los puntos anónimos a un máximo de 30 -->
+                <xs:element name="puntosAnonimos">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="puntoAnonimo" type="tipoPunto" minOccurs="0" maxOccurs="30" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+
+                <xs:element name="clasificadosEtapa" type="tipoTresCorredores" />
+                <xs:element name="clasificadosGeneral" type="tipoTresCorredores" />
+                <xs:element name="tresPrimerosEquipos">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="equipo" type="tipoClasificado" minOccurs="3" maxOccurs="3" />
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+
+            <xs:attribute name="tipo" use="required">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:enumeration value="llana" />
+                        <xs:enumeration value="media_montana" />
+                        <xs:enumeration value="montana" />
+                        <xs:enumeration value="contrarreloj_individual" />
+                        <xs:enumeration value="contrarreloj_por_equipos" />
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:attribute>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='utf-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Planimetría de la etapa 18</name>
+    <Style id="rojo">
+      <IconStyle>
+        <color>ff0000ff</color>
+      </IconStyle>
+    </Style>
+    <Style id="verde">
+      <IconStyle>
+        <color>ff00ff00</color>
+      </IconStyle>
+    </Style>
+    <Style id="azul">
+      <IconStyle>
+        <color>ffff0000</color>
+      </IconStyle>
+    </Style>
+    <Style id="amarillo">
+      <IconStyle>
+        <color>ff00ffff</color>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="linea">
+      <LineStyle>
+        <color>ff0000ff</color>
+        <width>4</width>
+      </LineStyle>
+    </Style>
+    <Placemark>
+      <name>Recorrido de la etapa</name>
+      <styleUrl>#linea</styleUrl>
+      <LineString>
+        <extrude>1</extrude>
+        <tessellate>1</tessellate>
+        <coordinates>
+-6.2297,36.5967,10
+-6.2235,36.6008,9
+-6.2160,36.6060,8
+-6.2030,36.6150,12
+-6.1905,36.6245,15
+-6.1830,36.6340,12
+-6.1770,36.6440,9
+-6.1730,36.6525,7
+-6.1705,36.6585,5
+-6.1600,36.6540,8
+-6.1500,36.6495,12
+-6.1330,36.6510,18
+-6.1160,36.6540,25
+-6.0990,36.6575,32
+-6.0940,36.6590,34
+-6.0830,36.6640,38
+-6.0740,36.6690,42
+-6.0630,36.6765,48
+-6.0680,36.6830,52
+-6.0710,36.6850,53
+-6.0790,36.6935,62
+-6.0870,36.7005,66
+-6.0960,36.7020,63
+-6.1060,36.7000,60
+-6.1125,36.6985,58
+-6.1200,36.6960,57
+-6.1290,36.6955,56
+-6.1305,36.6905,55
+</coordinates>
+      </LineString>
+    </Placemark>
+    <Placemark>
+      <name>Salida</name>
+      <styleUrl>#rojo</styleUrl>
+      <Point>
+        <coordinates>-6.2297,36.5967,10</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Meta</name>
+      <styleUrl>#rojo</styleUrl>
+      <Point>
+        <coordinates>-6.1305,36.6905,55</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.2235,36.6008,9</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Rotonda dirección Jerez</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.2160,36.6060,8</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.2030,36.6150,12</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Rotonda dirección El Portal</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1905,36.6245,15</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1830,36.6340,12</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1770,36.6440,9</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Primer punto intermedio</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1730,36.6525,7</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>El Portal</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1705,36.6585,5</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1600,36.6540,8</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Desvío dirección Jerez</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1500,36.6495,12</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1330,36.6510,18</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1160,36.6540,25</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Rotonda dirección Lomopardo</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.0990,36.6575,32</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Lomopardo</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.0940,36.6590,34</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.0830,36.6640,38</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Segundo punto intermedio</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.0740,36.6690,42</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Estella del Marqués</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.0630,36.6765,48</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Desvío dirección Jerez</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.0680,36.6830,52</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Rotonda dirección Guadalcín</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.0710,36.6850,53</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Punto</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.0790,36.6935,62</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Rotonda dirección Jerez</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.0870,36.7005,66</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Avenida de La Granja</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.0960,36.7020,63</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Avenida José Manuel Caballero Bonald</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1060,36.7000,60</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Avenida de la Pepa</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1125,36.6985,58</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Avenida de Andalucía</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1200,36.6960,57</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Avenida Alcalde Álvaro Domecq</name>
+      <styleUrl>#amarillo</styleUrl>
+      <Point>
+        <coordinates>-6.1290,36.6955,56</coordinates>
+      </Point>
+    </Placemark>
+  </Document>
+</kml>

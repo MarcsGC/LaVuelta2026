@@ -1,0 +1,129 @@
+/* ***************************************/
+/*             LaVuelta2026              */
+/*          Estilos generales            */
+/* ***************************************/
+/*    DATOS ESTUDIANTE                   */
+/* --------------------------------------*/
+/*  Nombre y Apellidos: Marcos García Cabrero */
+/*  Correo electrónico (uniovi): UO308507@uniovi.es */
+/*  Grupo de laboratorio: L32            */
+/* ***************************************/
+
+/* Gama cromática
+   Color principal (verde oscuro) #153010
+     o Contraste de 7.42:1 con color secundario (AAA)
+     o Contraste de 14.36:1 con color blanco (AAA)
+     o Contraste de 1.46:1 con color negro (NO CONTRASTA, se descarta)
+   Color secundario (verde lima) #BEC050
+     o Contraste de 7.42:1 con color principal (AAA)
+     o Contraste de 10.85:1 con color negro (AAA)
+     o Contraste de 1.94:1 con color blanco (NO CONTRASTA, se descarta)
+   Color blanco #FFFFFF
+     o Contraste de 14.36:1 con color principal (AAA)
+     o Contraste de 21:1 con color negro (AAA)
+   Color negro #000000
+     o Contraste de 10.85:1 con color secundario (AAA)
+     o Contraste de 21:1 con color blanco (AAA)
+
+   Uso en el proyecto:
+     - Cabecera y pie: fondo principal, texto blanco y enlaces en secundario
+     - Encabezados h2, h3 y h4: principal sobre el fondo blanco
+     - Opción actual del menú: principal sobre blanco
+     - Resaltado del buscador (mark): negro sobre secundario
+*/
+
+/* Especificidad: 0,1,0 */
+:root {
+    --color-principal: #153010;
+    --color-secundario: #BEC050;
+    --color-negro: #000000;
+    --color-blanco: #FFFFFF;
+}
+
+
+/* Especificidad: 0,0,1 */
+body {
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
+    font-family: Rockwell, "Rockwell Extra Bold", serif;
+}
+
+/* Especificidad: 0,0,1, 0,0,1 */
+header, footer {
+    background-color: var(--color-principal);
+    color: var(--color-blanco);
+}
+
+/* Especificidad: 0,0,2, 0,0,2 */
+header a, footer a {
+    color: var(--color-secundario); /*ADVERTENCIA: color de fondo heredado de header y footer --color-principal */
+    text-decoration: none;
+}
+
+/* Especificidad: 0,0,1, 0,0,1, 0,0,1 */
+h2, h3, h4 {
+    color: var(--color-principal); /*ADVERTENCIA: color de fondo heredado de body --color-blanco */
+}
+
+/* Opción actual del menú de navegación */
+/* Especificidad: 0,1,2 */
+nav a[aria-current="page"] {
+    background-color: var(--color-blanco);
+    color: var(--color-principal);
+}
+
+
+/* ===== Migas de navegación ===== */
+
+/* Especificidad: 0,0,4 */
+div:has(search) + nav > ol {
+    font-size: 0.8em;
+    list-style: none;
+}
+
+/* Especificidad: 0,0,3 */
+nav > ol > li {
+    display: inline;
+}
+
+/* Especificidad: 0,1,3 */
+nav > ol > li:last-child {
+    font-weight: bold;
+}
+
+
+/* ===== ciclista.html: lista de datos personales ===== */
+
+/* Nombre del ciclista */
+/* Especificidad: 0,1,4 */
+section:has(picture) > ul > li:first-child {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+/* Nacionalidad: mismo tamaño que el nombre, sin negrita */
+/* Especificidad: 0,1,4 */
+section:has(picture) > ul > li:nth-child(3) {
+    font-size: 1.5em;
+}
+
+/* Equipo */
+/* Especificidad: 0,1,4 */
+section:has(picture) > ul > li:nth-child(4) {
+    font-weight: bold;
+}
+
+
+/* ===== Buscador ===== */
+
+/* Especificidad: 0,1,1 */
+input[type="search"] {
+    border: none;
+}
+
+/* Resaltado de los resultados con los colores de la gama */
+/* Especificidad: 0,0,1 */
+mark {
+    background-color: var(--color-secundario);
+    color: var(--color-negro);
+}
